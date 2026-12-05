@@ -6,7 +6,6 @@ import searchFilters from "./src/assets/code/filters/search_filters.js";
 
 import { EleventyRenderPlugin, EleventyI18nPlugin, EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import Image from "@11ty/eleventy-img";
-import i18n from "eleventy-plugin-i18n";
 import pluginTOC from "eleventy-plugin-toc";
 
 import markdownIt from "markdown-it";
@@ -134,13 +133,16 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPlugin(pluginTOC);
 
-  eleventyConfig.addPlugin(i18n, {
-    translations: Object.assign({}, translations, tagsTranslations),
-    defaultLanguage: siteConfig.defaultLang,
-    defaultLocale: siteConfig.defaultLocale,
-    fallbackLocales: {
-      "*": [siteConfig.defaultLang],
-    },
+  const allTranslations = Object.assign({}, translations, tagsTranslations);
+
+  eleventyConfig.addFilter("i18n", function (key, data = {}, localeOverride) {
+    const page = this?.page || this?.ctx?.page;
+    const locale = localeOverride || page?.lang || siteConfig.defaultLang;
+    return (
+      allTranslations[key]?.[locale] ??
+      allTranslations[key]?.[siteConfig.defaultLang] ??
+      key
+    );
   });
 
   eleventyConfig.addPlugin(EleventyI18nPlugin, {
