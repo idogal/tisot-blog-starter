@@ -6,8 +6,8 @@
   "siteUrl": "https://demo.tisot.info",
   "sitePath": "",
   "keywords": "",
-  "defaultLang": "he",
-  "defaultLocale": "he-IL",
+  "defaultLang": "en",
+  "defaultLocale": "en-US",
   "productionMode": false,
   "posts": {
     "tocOpenAsDefault": false
